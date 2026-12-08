@@ -6,7 +6,7 @@ Entrega individual del 6 de diciembre de 2026. Esta versión de apoyo contiene c
 Instala Python 3.12 y Git. Extrae todo el ZIP, incluida la carpeta oculta .git, y abre una terminal en la carpeta MiniPDE (donde está este README). En PowerShell:
 
 ```powershell
-py -3.12 -m venv .venv
+py -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
 .\.venv\Scripts\python -m pytest -q
 .\.venv\Scripts\python examples/activity1_diffusion.py
@@ -21,18 +21,10 @@ En Linux/macOS usa python3 -m venv .venv y sustituye el ejecutable de Windows po
 4. Abre results/manufacturado.csv. Divide dos errores consecutivos y aplica log2. Abre el PNG de convergencia y explica su pendiente.
 5. En results/fisico.csv verifica FL − F0 = 4000 W/m². Localiza el máximo de temperatura en perfil_fisico.csv.
 
-## Personalizar y entregar
-En la web de tu proveedor Git crea un repositorio vacío y da permiso de lectura al profesor. Copia su URL (sin credenciales). La etiqueta actividad1-v1.0 ya existe en el repositorio local. Si mantienes el mismo código:
-```
-git remote add origin URL_DEL_REPOSITORIO
-git push -u origin main
-git push origin actividad1-v1.0
-git rev-parse --short actividad1-v1.0
-```
-Genera el PDF final desde la carpeta MiniPDE después de generar los resultados. Sustituye los tres textos entre comillas:
+## Publicar la actividad
+Desde la carpeta extraída MiniPDE, comprueba que git rev-parse --short HEAD coincide con la portada. Para publicar el código y la etiqueta en el GitHub personal sin sustituir main, ejecuta:
 ```powershell
-.\.venv\Scripts\python reports/generar.py --nombre "Tu nombre y apellidos" --url "URL real del repositorio" --revision "Comprobaciones que realizaste y cambios concretos, o motivo de conservar el método."
+git push origin HEAD:refs/heads/actividad/difusion-estacionaria
+git push origin actividad1-v1.0
 ```
-El archivo resultante es reports/actividad1.pdf. Se genera a partir del commit actual y lee las tablas locales. Comprueba que el hash impreso coincida con la etiqueta. El PDF se distribuye aparte para poder incluir el hash del código que lo genera. Puedes adjuntarlo además a la publicación de la etiqueta en tu proveedor.
-
-Si modificas el código antes de publicar, vuelve a generar resultados y ejecutar tests, registra un commit con tu identidad Git, mueve la etiqueta local con git tag -f actividad1-v1.0 HEAD y regenera el PDF. Publica solo la versión que efectivamente revisaste. Entrega el PDF y la URL en el campus.
+Si el servidor rechaza una rama o etiqueta existente, revisa el conflicto antes de continuar. Comprueba que el profesor tenga acceso. Para incluir tu revisión real, ejecuta el generador de PDF con --revision seguido de tus comprobaciones entre comillas. Entrega el PDF y la URL del repositorio en el campus.

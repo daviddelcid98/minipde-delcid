@@ -14,9 +14,9 @@ from reportlab.platypus import Paragraph
 
 root = Path(__file__).resolve().parents[1]
 args = argparse.ArgumentParser()
-args.add_argument("--nombre", default="Identificación pendiente del estudiante")
-args.add_argument("--url", default="Pendiente de publicación por el estudiante")
-args.add_argument("--revision", default="Revisión personal pendiente. Registrar aquí las comprobaciones realizadas y los cambios propios antes de entregar.")
+args.add_argument("--nombre", default="David Del Cid")
+args.add_argument("--url", default="https://github.com/daviddelcid98/minipde-delcid")
+args.add_argument("--revision", default="Pendiente de consignar por David Del Cid tras su comprobación personal.")
 opt = args.parse_args()
 commit = subprocess.check_output(["git","rev-parse","--short","HEAD"],cwd=root,text=True).strip()
 for key, file in [("regular","DejaVuSans.ttf"),("bold","DejaVuSans-Bold.ttf")]:
@@ -88,7 +88,7 @@ def table(data):
 
 top("Proyecto transversal MiniPDE  /  Actividad 1","Difusión estacionaria")
 sub("Conducción unidimensional con conductividad variable")
-para("Curso 2026–2027  ·  Informe técnico  ·  Entrega del 6 de diciembre de 2026")
+para("Curso 2026–2027  ·  Informe técnico  ·  Entrega del 8 de diciembre de 2026")
 sub("Identificación")
 para(opt.nombre)
 para("Repositorio: "+opt.url)
